@@ -26,7 +26,7 @@ const romMovements = [
       "Gerakan tangan pasien menjauhi dari tubuhnya ke arah perawat",
       "Kembalikan ke posisi awal"
     ],
-    gifUrl: "/assets/gifs/Fleksi Bahu.gif",
+    videoUrl: "/assets/gifs/Fleksi Bahu.mp4",
   },
   {
     step: 8,
@@ -37,7 +37,7 @@ const romMovements = [
       "Gerakan lengan bawah sampai menyentuh tempat tidur, telapak tangan menghadap ke atas",
       "Kembalikan ke posisi semula"
     ],
-    gifUrl: "/assets/gifs/Rotasi Bahu.gif",
+    videoUrl: "/assets/gifs/Rotasi Bahu.mp4",
   },
   {
     step: 9,
@@ -48,7 +48,7 @@ const romMovements = [
       "Tekuk siku pasien sehingga pasien mendekat ke bahu",
       "Kembalikan ke posisi semula"
     ],
-    gifUrl: "/assets/gifs/Fleksi dan ekstensi siku.gif",
+    videoUrl: "/assets/gifs/Fleksi dan ekstensi siku.mp4",
   },
   {
     step: 10,
@@ -58,7 +58,7 @@ const romMovements = [
       "Pegang tangan pasien dengan satu tangan dan tangan lain memegang pergelangan tangan pasien",
       "Tekuk tangan pasien ke depan sejauh yang memungkinkan"
     ],
-    gifUrl: "/assets/gifs/Fleksi dan ekstensi pergelangan tangan.gif",
+    videoUrl: "/assets/gifs/Fleksi dan ekstensi pergelangan tangan.mp4",
   },
   {
     step: 11,
@@ -69,7 +69,7 @@ const romMovements = [
       "Luruskan jari-jari kemudian dorong ke belakang",
       "Kembalikan ke posisi awal"
     ],
-    gifUrl: "/assets/gifs/Fleksi dan ekstensi jari-jari.gif",
+    videoUrl: "/assets/gifs/Fleksi dan ekstensi jari-jari.mp4",
   },
 ];
 
@@ -105,13 +105,11 @@ const Execution = () => {
   return (
     <Layout>
       <div className="container max-w-3xl py-8 md:py-12">
-        {/* Header Section */}
         <div className="mb-8">
           <h1 className="section-title text-2xl font-bold text-gray-900">Pelaksanaan</h1>
           <p className="text-sm text-muted-foreground">Prosedur Terapi Gerak (MMT)</p>
         </div>
 
-        {/* Section A: Instruksi Umum */}
         <section className="mb-10">
           <h2 className="text-lg font-bold text-emerald-600 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold">A</span>
@@ -147,7 +145,6 @@ const Execution = () => {
           </div>
         </section>
 
-        {/* Section B: Music Movement Therapy */}
         <section className="mb-10">
           <h2 className="text-lg font-bold text-blue-600 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm font-bold">B</span>
@@ -172,17 +169,19 @@ const Execution = () => {
                 </span>
               </div>
 
-              {/* Video GIF Display */}
-              <div className="flex justify-center bg-gray-50 rounded-2xl mb-6 border border-gray-100 overflow-hidden w-full shadow-inner">
-                <img
-                  src={currentMovement.gifUrl}
-                  alt={currentMovement.name}
-                  className="w-full h-auto aspect-video object-cover md:object-contain transition-all duration-500"
-                  style={{ maxHeight: "400px" }}
+              {/* Video Player replacing Image Tag */}
+              <div className="flex justify-center bg-gray-50 rounded-2xl mb-6 border border-gray-100 overflow-hidden w-full shadow-inner aspect-video">
+                <video
+                  key={currentMovement.videoUrl}
+                  src={currentMovement.videoUrl}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="w-full h-full object-cover md:object-contain"
                 />
               </div>
 
-              {/* Instructions */}
               <ul className="space-y-3 mb-8">
                 {currentMovement.instructions.map((inst, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-gray-700">
@@ -194,7 +193,6 @@ const Execution = () => {
                 ))}
               </ul>
 
-              {/* Navigation Buttons */}
               <div className="flex items-center justify-between gap-4">
                 <button
                   onClick={prevMovement}
@@ -224,7 +222,6 @@ const Execution = () => {
           </AnimatePresence>
         </section>
 
-        {/* Section C: Prosedur Penutup */}
         <section className="mb-12">
           <h2 className="text-lg font-bold text-emerald-600 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm font-bold">C</span>
